@@ -1,0 +1,876 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Earth Initiative</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #388E3C;
+            --light-green: #C8E6C9;
+            --earth-brown: #8B5A2B;
+            --sky-blue: #87CEEB;
+            --white: #FFFFFF;
+            --light-gray: #F5F5F5;
+            --dark-gray: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--light-gray);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-green);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-green);
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 2rem;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        /* Navigation - Updated Compact Style */
+        nav {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.5rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-green);
+            transform: scaleX(1);
+            transition: transform 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-green);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: -1rem;
+            padding: 2rem 0;
+        }
+
+        .quick-link {
+            background-color: var(--white);
+            margin: 1rem;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-link i {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            margin: 1rem auto;
+        }
+
+        /* Awareness Sections */
+        .awareness-section {
+            margin-bottom: 4rem;
+        }
+
+        .awareness-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 3rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .awareness-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .awareness-img {
+            flex: 1;
+        }
+
+        .awareness-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .awareness-content {
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .awareness-content h3 {
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        /* Tips Section */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .tip-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .tip-content {
+            padding: 1.5rem;
+        }
+
+        .tip-content h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin: 1rem 0;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--white);
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Get Involved */
+        .form-container {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-col p {
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Section Visibility */
+        .main-section {
+            display: none;
+        }
+
+        .main-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            header p {
+                font-size: 1.2rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+
+            .awareness-item {
+                flex-direction: column;
+            }
+
+            .awareness-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .awareness-img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Hero Banner -->
+    <header id="home">
+        <h1>Small Actions, Big Impact</h1>
+        <p>Join us in making a difference for our planet. Every small eco-friendly choice contributes to a healthier Earth.</p>
+        <a href="#get-involved" class="btn">Get Involved</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Green Earth</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#awareness" class="nav-link" data-section="awareness">Awareness</a></li>
+                <li><a href="#tips" class="nav-link" data-section="tips">Eco Tips</a></li>
+                <li><a href="#stats" class="nav-link" data-section="stats">Statistics</a></li>
+                <li><a href="#gallery" class="nav-link" data-section="gallery">Gallery</a></li>
+                <li><a href="#get-involved" class="nav-link" data-section="get-involved">Get Involved</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section class="container main-section active" id="home-section">
+        <div class="quick-links">
+            <div class="quick-link">
+                <i class="fas fa-tint"></i>
+                <h3>Save Water</h3>
+                <p>Learn water conservation techniques</p>
+            </div>
+            <div class="quick-link">
+                <i class="fas fa-recycle"></i>
+                <h3>Reduce Waste</h3>
+                <p>Discover ways to minimize waste</p>
+            </div>
+            <div class="quick-link">
+                <i class="fas fa-tree"></i>
+                <h3>Plant Trees</h3>
+                <p>Join our tree planting initiatives</p>
+            </div>
+            <div class="quick-link">
+                <i class="fas fa-leaf"></i>
+                <h3>Clean Energy</h3>
+                <p>Explore renewable energy options</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awareness Sections -->
+    <section class="container main-section" id="awareness-section">
+        <h2 class="section-title">Environmental Awareness</h2>
+        
+        <div class="awareness-section">
+            <div class="awareness-item">
+                <div class="awareness-img">
+                    <img src="https://images.unsplash.com/photo-1508784411316-02b8cd4d3a3a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Pollution">
+                </div>
+                <div class="awareness-content">
+                    <h3>Pollution Control</h3>
+                    <p>Pollution is one of the biggest environmental challenges we face today. From air pollution caused by vehicles and industries to water pollution from plastic waste and chemicals, our actions have severe consequences on ecosystems and human health. Learn how to reduce your carbon footprint and minimize pollution in your daily life.</p>
+                    <p>Simple actions like using public transportation, reducing plastic use, and properly disposing of waste can make a significant difference.</p>
+                </div>
+            </div>
+            
+            <div class="awareness-item">
+                <div class="awareness-img">
+                    <img src="https://images.unsplash.com/photo-1612536057832-2ff7ead58194?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Global Warming">
+                </div>
+                <div class="awareness-content">
+                    <h3>Global Warming</h3>
+                    <p>The Earth's average temperature is rising at an alarming rate due to increased greenhouse gas emissions. This leads to melting glaciers, rising sea levels, and extreme weather events. The time to act is now.</p>
+                    <p>By adopting renewable energy sources, planting trees, and reducing energy consumption, we can help mitigate the effects of climate change.</p>
+                </div>
+            </div>
+            
+            <div class="awareness-item">
+                <div class="awareness-img">
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Renewable Energy">
+                </div>
+                <div class="awareness-content">
+                    <h3>Renewable Energy</h3>
+                    <p>Transitioning from fossil fuels to renewable energy sources like solar, wind, and hydro power is crucial for a sustainable future. These clean energy alternatives reduce greenhouse gas emissions and our dependence on finite resources.</p>
+                    <p>Many homes and businesses can now install solar panels or purchase green energy from their providers. Small changes in energy consumption can lead to big environmental benefits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips for Students -->
+    <section class="container main-section" id="tips-section">
+        <h2 class="section-title">Eco-Friendly Tips for Students</h2>
+        
+        <div class="tips-grid">
+            <div class="tip-card">
+                <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Reusable Bottle">
+                <div class="tip-content">
+                    <h3>Use Reusable Bottles</h3>
+                    <p>Carry a reusable water bottle instead of buying disposable plastic ones. This simple change can save hundreds of plastic bottles each year.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="No Plastic Bags">
+                <div class="tip-content">
+                    <h3>Avoid Plastic Bags</h3>
+                    <p>Bring your own cloth bags when shopping. Plastic bags take hundreds of years to decompose and harm marine life.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tree Planting">
+                <div class="tip-content">
+                    <h3>Plant Trees</h3>
+                    <p>Participate in tree-planting drives. Trees absorb CO₂, provide oxygen, and help combat climate change.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <img src="https://images.unsplash.com/photo-1589254065878-42c9da997008?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Public Transport">
+                <div class="tip-content">
+                    <h3>Use Public Transport</h3>
+                    <p>Take buses, trains, or carpool instead of driving alone. This reduces traffic congestion and air pollution.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Recycling">
+                <div class="tip-content">
+                    <h3>Recycle Properly</h3>
+                    <p>Learn what materials can be recycled in your area and separate your waste accordingly. Recycling conserves resources and reduces landfill waste.</p>
+                </div>
+            </div>
+            
+            <div class="tip-card">
+                <img src="https://img.freepik.com/premium-vector/saving-energy-turn-off-lights-electric-switch-unplug-home-appliances-energy-efficiency-vector_274258-546.jpg?w=360" alt="Energy Saving">
+                <div class="tip-content">
+                    <h3>Save Energy</h3>
+                    <p>Turn off lights and unplug devices when not in use. Use energy-efficient LED bulbs and appliances.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="container main-section" id="stats-section">
+        <h2 class="section-title">Environmental Statistics</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <i class="fas fa-tree"></i>
+                <div class="stat-number">10M</div>
+                <p>Hectares of forest lost annually</p>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-temperature-high"></i>
+                <div class="stat-number">1.2°C</div>
+                <p>Global temperature rise since pre-industrial times</p>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-tint"></i>
+                <div class="stat-number">45L</div>
+                <p>Liters of water wasted daily per person</p>
+            </div>
+            
+            <div class="stat-card">
+                <i class="fas fa-trash"></i>
+                <div class="stat-number">2B</div>
+                <p>Tons of waste generated globally each year</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="container main-section" id="gallery-section">
+        <h2 class="section-title">Our Environmental Activities</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1526779259212-939e64788e3c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Tree Planting">
+                <div class="gallery-caption">
+                    <h3>Tree Planting Drive</h3>
+                    <p>Students planting trees in local community</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Beach Cleanup">
+                <div class="gallery-caption">
+                    <h3>Beach Cleanup</h3>
+                    <p>Volunteers removing plastic from beaches</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Awareness Workshop">
+                <div class="gallery-caption">
+                    <h3>Environmental Workshop</h3>
+                    <p>Educating students about sustainability</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Recycling">
+                <div class="gallery-caption">
+                    <h3>Recycling Program</h3>
+                    <p>Students sorting recyclable materials</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1556760544-74068565f05c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Solar Panels">
+                <div class="gallery-caption">
+                    <h3>Solar Energy Project</h3>
+                    <p>Installing solar panels on campus</p>
+                </div>
+            </div>
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1532635241-17e820acc59f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Community Garden">
+                <div class="gallery-caption">
+                    <h3>Community Garden</h3>
+                    <p>Growing organic vegetables on campus</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Get Involved -->
+    <section class="container main-section" id="get-involved-section">
+        <h2 class="section-title">Get Involved</h2>
+        
+        <div class="form-container">
+            <p>Join our environmental initiatives and make a difference in your community. Fill out the form below to volunteer or get more information about our programs.</p>
+            
+            <form>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interest">Area of Interest</label>
+                    <select id="interest" name="interest" class="form-control">
+                        <option value="">Select an option</option>
+                        <option value="tree-planting">Tree Planting</option>
+                        <option value="cleanup">Cleanup Drives</option>
+                        <option value="education">Environmental Education</option>
+                        <option value="recycling">Recycling Programs</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn">Submit</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Green Earth Initiative</h3>
+                <p>Dedicated to creating a sustainable future through education, action, and community involvement.</p>
+                <p>"We don't inherit the earth from our ancestors, we borrow it from our children."</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <p><a href="#home" class="footer-nav-link" data-section="home">Home</a></p>
+                <p><a href="#awareness" class="footer-nav-link" data-section="awareness">Awareness</a></p>
+                <p><a href="#tips" class="footer-nav-link" data-section="tips">Eco Tips</a></p>
+                <p><a href="#gallery" class="footer-nav-link" data-section="gallery">Gallery</a></p>
+                <p><a href="#get-involved" class="footer-nav-link" data-section="get-involved">Get Involved</a></p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 144411 , Lovely Professional University, Punjab</p>
+                <p><i class="fas fa-phone"></i> (123) 456-7890</p>
+                <p><i class="fas fa-envelope"></i> info@lpu.edu</p>
+
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 Green Earth Initiative. All rights reserved.</p>
+            <p>Created by Environmental Science Students</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all navigation links and sections
+            const navLinks = document.querySelectorAll('.nav-link, .footer-nav-link');
+            const sections = document.querySelectorAll('.main-section');
+            
+            // Function to show a specific section
+            function showSection(sectionId) {
+                // Hide all sections
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show the selected section
+                const activeSection = document.getElementById(`${sectionId}-section`);
+                if (activeSection) {
+                    activeSection.classList.add('active');
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('data-section') === sectionId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Add click event listeners to nav links
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                    
+                    // Smooth scroll to top of the section
+                    const section = document.getElementById(`${sectionId}-section`);
+                    if (section) {
+                        window.scrollTo({
+                            top: section.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Show home section by default
+            showSection('home');
+            
+            // Form submission handling (for display only)
+            const contactForm = document.querySelector('form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Thank you for your interest! Your message has been submitted (this is a demo).');
+                    this.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
